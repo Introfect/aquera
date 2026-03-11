@@ -1,3 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --landing-bg: #020617;
+  --landing-bg-secondary: #0f172a;
+  --landing-surface: #111827;
+  --landing-stroke: #1f2937;
+  --landing-brand: #2563eb;
+  --landing-brand-strong: #1d4ed8;
+  --landing-text: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Manrope', sans-serif;
+  color: #0f172a;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.landing-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 4rem);
+  color: var(--landing-text);
+  background: radial-gradient(circle at 10% 5%, #0f1b3a 0%, transparent 50%),
+    radial-gradient(circle at 90% 10%, #132552 0%, transparent 40%),
+    linear-gradient(160deg, var(--landing-bg) 0%, var(--landing-bg-secondary) 100%);
+}
+
+.landing-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(
+      to right,
+      rgba(37, 99, 235, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at center, black, transparent 80%);
+}
+
+.landing-glow {
+  position: absolute;
+  z-index: -1;
+  width: 340px;
+  height: 340px;
+  border-radius: 9999px;
+  filter: blur(65px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.landing-glow-left {
+  top: 6%;
+  left: -110px;
+  background: #3b82f6;
+}
+
+.landing-glow-right {
+  top: 14%;
+  right: -140px;
+  background: #1d4ed8;
+}
+
+.glass-panel {
+  border-radius: 1rem;
+  border: 1px solid rgba(30, 41, 59, 0.95);
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.92),
+    rgba(15, 23, 42, 0.72)
+  );
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 40px rgba(2, 6, 23, 0.55);
+}
+
+.saas-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(30, 41, 59, 0.9);
+  background: linear-gradient(
+    150deg,
+    rgba(15, 23, 42, 0.95),
+    rgba(17, 24, 39, 0.9)
+  );
+  padding: 1.2rem;
+  box-shadow: 0 20px 35px rgba(2, 6, 23, 0.45);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  border-color: rgba(96, 165, 250, 0.62);
+  box-shadow: 0 26px 48px rgba(2, 6, 23, 0.55);
+}
+
+.landing-button {
+  position: relative;
+  background: linear-gradient(120deg, var(--landing-brand), #3b82f6);
+  transition: transform 180ms ease, box-shadow 240ms ease, background 220ms ease;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.36);
+}
+
+.landing-button:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(120deg, var(--landing-brand-strong), #2563eb);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.42);
+}
+
+.landing-button:active {
+  transform: translateY(0);
+}
+
+.pill-tag {
+  border: 1px solid rgba(71, 85, 105, 0.7);
+  border-radius: 9999px;
+  padding: 0.4rem 0.7rem;
+  background: rgba(15, 23, 42, 0.7);
+  transition: border-color 220ms ease, transform 220ms ease, color 220ms ease;
+}
+
+.pill-tag:hover {
+  border-color: rgba(96, 165, 250, 0.65);
+  color: #dbeafe;
+  transform: translateY(-1px);
+}
+
+.progress-track {
+  margin-top: 0.4rem;
+  height: 0.48rem;
+  border-radius: 9999px;
+  background: rgba(51, 65, 85, 0.8);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+}
+
+.animate-fade-up {
+  animation: fade-up 680ms ease both;
+}
+
+.animate-fade-up-delayed {
+  animation: fade-up 760ms ease 120ms both;
+}
+
+.float-slow {
+  animation: float-y 4.5s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (max-width: 640px) {
+  .landing-glow {
+    width: 240px;
+    height: 240px;
+    filter: blur(48px);
+  }
+}
